@@ -77,8 +77,13 @@ async function refreshStock(){
   try{const r=await fetch('/.netlify/functions/stock');const s=await r.json();
     $('#stockUser').textContent=Number(s.username).toLocaleString('id-ID');
     $('#stockLogin').textContent=Number(s.login).toLocaleString('id-ID');
-    $('#adminUserStock').value=s.username;$('#adminLoginStock').value=s.login;
-  }catch{}
+if (document.activeElement !== $('#adminUserStock')) {
+  $('#adminUserStock').value = s.username;
+}
+if (document.activeElement !== $('#adminLoginStock')) {
+  $('#adminLoginStock').value = s.login;
+}
+catch{}
 }
 refreshStock();setInterval(refreshStock,5000);
 $('#saveStock').addEventListener('click',async()=>{
